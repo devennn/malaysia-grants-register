@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Grants Register — Malaysian business grants, kept current</title>
+    <meta
+      name="description"
+      content="A working register of business grants, micro-financing schemes and matching funds available to Malaysian businesses — provider, eligibility, amount, deadline and where to apply."
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#register">Skip to the register</a>
+
+    <header class="masthead" aria-label="The Grants Register">
+      <div class="masthead-rule" aria-hidden="true"></div>
+      <p class="masthead-meta">Bil. 1 &nbsp;·&nbsp; Malaysia &nbsp;·&nbsp; <time datetime="2026-11">November 2026</time></p>
+      <h1>The Grants Register</h1>
+      <p class="masthead-sub">
+        Business grants, micro-financing schemes and matching funds open to Malaysian
+        companies — recorded the old way: who gives it, who qualifies, how much,
+        and by when. Nothing more, nothing less.
+      </p>
+      <div class="masthead-rule" aria-hidden="true"></div>
+    </header>
+
+    <main id="register" class="register">
+      <div class="toolbar" role="group" aria-label="Search and filter the register">
+        <input
+          id="search"
+          class="search"
+          type="search"
+          placeholder="Search grant, provider…"
+          aria-label="Search grants by name or provider"
+          autocomplete="off"
+        />
+        <div class="facets">
+          <div class="facet-group" role="group" aria-label="Filter by provider type" id="type-filter"></div>
+          <div class="facet-group">
+            <label class="facet-label" for="status">Status</label>
+            <select id="status">
+              <option value="all">All</option>
+              <option value="open">Open</option>
+              <option value="closing-soon">Closing soon</option>
+              <option value="rolling">Rolling intake</option>
+              <option value="varies">Varies by intake</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+          <div class="facet-group">
+            <label class="facet-label" for="sort">Sort</label>
+            <select id="sort">
+              <option value="deadline">Soonest deadline</option>
+              <option value="amount">Largest amount</option>
+              <option value="az">A – Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <p id="count" class="count" aria-live="polite"></p>
+
+      <div id="list" class="list"></div>
+
+      <div id="empty" class="empty" hidden>
+        <p class="empty-stamp">Nothing recorded.</p>
+        <p id="empty-reason"></p>
+        <button id="clear-filters" type="button" hidden>Clear all filters</button>
+      </div>
+    </main>
+
+    <footer class="colophon">
+      <div class="colophon-rule" aria-hidden="true"></div>
+      <p>
+        Compiled from <code>grants.csv</code> — replace that file with the researcher's
+        current extract and refresh the page to update the register.
+      </p>
+      <p>Deadlines are recorded in the provider's own terms. Confirm on the apply page before submitting.</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
