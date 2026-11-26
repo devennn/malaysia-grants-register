@@ -1,0 +1,5 @@
+{
+  "dir": "results/grants-site",
+  "dev": "npm run dev -- --host 0.0.0.0",
+  "notes": "Vite vanilla-JS site. The register reads src/data/grants.csv — swap that file to refresh."
+}
