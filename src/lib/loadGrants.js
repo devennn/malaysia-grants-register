@@ -106,7 +106,10 @@ export function normalise(rawIn) {
 }
 
 export async function loadGrants(url = new URL('../data/grants.csv', import.meta.url)) {
-  const res = await fetch(url);
+  // Browsers fetch; Node (build scripts) reads from disk.
+  const res = url.protocol === 'file:'
+    ? { ok: true, status: 200, text: async () => (await import('node:fs')).readFileSync(url, 'utf8') }
+    : await fetch(url);
   if (!res.ok) throw new Error(`Could not read grants data (${res.status})`);
   return parseCSV(await res.text()).map(normalise);
 }

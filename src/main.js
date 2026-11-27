@@ -2,8 +2,8 @@ import './style.css';
 import {
   loadGrants,
   deadlineState,
-  formatAmount,
 } from './lib/loadGrants.js';
+import { entryHtml, detailHtml } from './lib/render.js';
 
 const els = {
   search: document.getElementById('search'),
@@ -26,6 +26,65 @@ const state = {
   expanded: new Set(),
 };
 
+/* Expanded/collapsed rows are wired once by delegation — the list is
+   re-rendered as HTML on every filter change, so per-node listeners
+   would be lost anyway. */
+els.list.addEventListener('click', (e) => {
+  const head = e.target.closest('.entry-head');
+  if (!head || !els.list.contains(head)) return;
+  const id = (head.getAttribute('aria-controls') || '').replace(/^detail-/, '');
+  const open = head.getAttribute('aria-expanded') !== 'true';
+  head.setAttribute('aria-expanded', String(open));
+  const detail = document.getElementById(head.getAttribute('aria-controls'));
+  if (detail) {
+    // Prerendered rows ship with empty detail panes; fill on first expand.
+    if (open && detail.dataset.detail === 'lazy') {
+      ensureData();
+      const g = state.grants.find((x) => x.id === id);
+      if (g) {
+        detail.innerHTML = detailHtml(g);
+        detail.dataset.detail = 'inline';
+      }
+    }
+    detail.hidden = !open;
+  }
+  if (open) state.expanded.add(id); else state.expanded.delete(id);
+});
+
+/* Facet chips, likewise: the build prerenders them, so clicks are delegated. */
+els.typeFilter.addEventListener('click', (e) => {
+  const chip = e.target.closest('.facet-chip');
+  if (!chip || !els.typeFilter.contains(chip)) return;
+  ensureData();
+  const type = chip.dataset.type;
+  state.types.has(type) ? state.types.delete(type) : state.types.add(type);
+  chip.setAttribute('aria-pressed', String(state.types.has(type)));
+  render();
+});
+
+/* ---------- data ---------- */
+
+/** The build bakes the rendered rows, the facet chips, the count line and
+ *  the normalised data into index.html (see scripts/prebuild.mjs). The
+ *  prerendered markup IS the first paint — at load, this script only wires
+ *  listeners. The dataset is parsed lazily, on first interaction. Dev mode
+ *  (no prerender) falls back to fetching src/data/grants.csv. */
+let dataLoaded = false;
+function ensureData() {
+  if (dataLoaded) return;
+  dataLoaded = true;
+  const tag = document.getElementById('grants-data');
+  if (tag) {
+    try {
+      state.grants = JSON.parse(tag.textContent);
+      return;
+    } catch { /* fall through to fetch */ }
+  }
+  loadGrants()
+    .then((grants) => { state.grants = grants; })
+    .catch((err) => showError(err));
+}
+
 /* ---------- rendering ---------- */
 
 function providerTypes(grants) {
@@ -34,6 +93,7 @@ function providerTypes(grants) {
   return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
+/** Only used in dev, when the chips were not prerendered. */
 function renderTypeChips() {
   const entries = providerTypes(state.grants);
   els.typeFilter.innerHTML = '';
@@ -41,27 +101,11 @@ function renderTypeChips() {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'facet-chip';
+    chip.dataset.type = type;
     chip.setAttribute('aria-pressed', String(state.types.has(type)));
     chip.append(type, Object.assign(document.createElement('sup'), { textContent: String(n) }));
-    chip.addEventListener('click', () => {
-      state.types.has(type) ? state.types.delete(type) : state.types.add(type);
-      chip.setAttribute('aria-pressed', String(state.types.has(type)));
-      render();
-    });
     els.typeFilter.append(chip);
   }
-}
-
-function whenLabel(grant) {
-  const s = deadlineState(grant);
-  if (s.status === 'rolling') return 'Rolling intake';
-  if (s.status === 'varies') return 'Varies by intake';
-  if (!grant.deadline) return '—';
-  const date = new Date(grant.deadline + 'T23:59:59')
-    .toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' });
-  if (s.status === 'closed') return `Closed · was ${date}`;
-  const days = s.daysLeft === 1 ? '1 day left' : `${s.daysLeft} days left`;
-  return `${date} · ${days}`;
 }
 
 function visibleGrants() {
@@ -94,89 +138,22 @@ function visibleGrants() {
   return out;
 }
 
-function renderList(grants) {
+let renderSeq = 0;
+
+/** Re-render the rows in small batches, yielding between them, so heavy
+ *  filter interaction never blocks the main thread for long. A render
+ *  token cancels stale batches when the user keeps typing. */
+async function renderList(grants) {
+  const seq = ++renderSeq;
   els.list.innerHTML = '';
-  const frag = document.createDocumentFragment();
-
-  grants.forEach((g, i) => {
-    const li = document.createElement('li');
-    li.className = 'entry';
-
-    const head = document.createElement('button');
-    head.type = 'button';
-    head.className = 'entry-head entry-chevron';
-    head.setAttribute('aria-expanded', String(state.expanded.has(g.id)));
-
-    const no = document.createElement('span');
-    no.className = 'entry-no';
-    no.textContent = String(i + 1).padStart(2, '0');
-
-    const title = document.createElement('span');
-    title.className = 'entry-title';
-    const name = document.createElement('h3');
-    name.className = 'entry-name';
-    name.textContent = g.name;
-    const provider = document.createElement('span');
-    provider.className = 'entry-provider';
-    provider.textContent = g.provider;
-    title.append(name, provider);
-
-    const amount = document.createElement('span');
-    amount.className = 'entry-amount';
-    amount.textContent = formatAmount(g);
-
-    const when = document.createElement('span');
-    const st = deadlineState(g).status;
-    when.className = 'entry-when' + (st === 'closing-soon' ? ' closing-soon' : st === 'closed' ? ' closed' : '');
-    when.textContent = whenLabel(g);
-
-    head.append(no, title, amount, when);
-
-    const detail = document.createElement('div');
-    detail.className = 'entry-detail';
-    detail.hidden = !state.expanded.has(g.id);
-    detail.id = `detail-${g.id}`;
-    head.setAttribute('aria-controls', detail.id);
-
-    const dl = document.createElement('dl');
-    const row = (label, text) => {
-      const dt = document.createElement('dt');
-      const dd = document.createElement('dd');
-      dt.textContent = label;
-      dd.textContent = text;
-      dl.append(dt, dd);
-    };
-    row('Eligibility', g.eligibility);
-    row('Funding type', g.fundingType === 'Grant' ? 'Grant' : `${g.fundingType} (not an outright grant)`);
-    row('Provider type', g.providerType);
-    if (g.category) row('Category', g.category);
-    const amountLine = formatAmount(g) === g.amountNote ? g.amountNote : `${formatAmount(g)} — ${g.amountNote}`;
-    row('Amount', amountLine);
-
-    const note = document.createElement('p');
-    note.className = 'entry-note';
-    note.textContent = g.notes;
-
-    const link = document.createElement('a');
-    link.className = 'apply-link';
-    link.href = g.applyUrl;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = 'Apply on provider site ↗';
-
-    detail.append(dl, note, link);
-    head.addEventListener('click', () => {
-      state.expanded.has(g.id) ? state.expanded.delete(g.id) : state.expanded.add(g.id);
-      const open = state.expanded.has(g.id);
-      head.setAttribute('aria-expanded', String(open));
-      detail.hidden = !open;
-    });
-
-    li.append(head, detail);
-    frag.append(li);
-  });
-
-  els.list.append(frag);
+  const BATCH = 8;
+  for (let i = 0; i < grants.length; i += BATCH) {
+    if (i > 0) await new Promise((r) => setTimeout(r));
+    if (seq !== renderSeq) return;
+    let html = '';
+    grants.slice(i, i + BATCH).forEach((g, k) => { html += entryHtml(g, i + k, state.expanded); });
+    els.list.insertAdjacentHTML('beforeend', html);
+  }
 }
 
 function render() {
@@ -206,9 +183,9 @@ function showError(err) {
 }
 
 function wireControls() {
-  els.search.addEventListener('input', () => { state.query = els.search.value; render(); });
-  els.status.addEventListener('change', () => { state.status = els.status.value; render(); });
-  els.sort.addEventListener('change', () => { state.sort = els.sort.value; render(); });
+  els.search.addEventListener('input', () => { ensureData(); state.query = els.search.value; render(); });
+  els.status.addEventListener('change', () => { ensureData(); state.status = els.status.value; render(); });
+  els.sort.addEventListener('change', () => { ensureData(); state.sort = els.sort.value; render(); });
   els.clearFilters.addEventListener('click', () => {
     state.query = '';
     state.types.clear();
@@ -221,11 +198,16 @@ function wireControls() {
   });
 }
 
-loadGrants()
-  .then((grants) => {
-    state.grants = grants;
-    renderTypeChips();
-    wireControls();
-    render();
-  })
-  .catch(showError);
+wireControls();
+
+/* Dev fallback: no prerendered rows → fetch and render client-side. */
+if (!els.list.children.length) {
+  loadGrants()
+    .then((grants) => {
+      state.grants = grants;
+      dataLoaded = true;
+      if (!els.typeFilter.children.length) renderTypeChips();
+      render();
+    })
+    .catch(showError);
+}
