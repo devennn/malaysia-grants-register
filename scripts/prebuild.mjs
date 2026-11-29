@@ -27,7 +27,7 @@ const chips = [...counts.entries()]
   .map(([type, n]) =>
     `<button type="button" class="facet-chip" aria-pressed="false" data-type="${esc(type)}">${esc(type)}<sup>${n}</sup></button>`)
   .join('');
-const chipsRe = /(<div class="facet-group" role="group" aria-label="Filter by provider type" id="type-filter">)[\s\S]*?(<\/div>)/;
+const chipsRe = /(<div class="facet-chips" role="group" aria-labelledby="type-filter-label" id="type-filter">)[\s\S]*?(<\/div>)/;
 if (!chipsRe.test(html)) throw new Error('type-filter container not found in index.html');
 html = html.replace(chipsRe, (_m, open, close) => `${open}${chips}${close}`);
 

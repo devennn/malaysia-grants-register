@@ -74,7 +74,10 @@
           />
         </div>
         <div class="facets">
-          <div class="facet-group" role="group" aria-label="Filter by provider type" id="type-filter"><button type="button" class="facet-chip" aria-pressed="false" data-type="Federal agency">Federal agency<sup>21</sup></button><button type="button" class="facet-chip" aria-pressed="false" data-type="Foundation">Foundation<sup>4</sup></button><button type="button" class="facet-chip" aria-pressed="false" data-type="Corporate">Corporate<sup>3</sup></button><button type="button" class="facet-chip" aria-pressed="false" data-type="State agency">State agency<sup>2</sup></button><button type="button" class="facet-chip" aria-pressed="false" data-type="Bank / financier">Bank / financier<sup>1</sup></button><button type="button" class="facet-chip" aria-pressed="false" data-type="International">International<sup>1</sup></button></div>
+          <div class="facet-group facet-group--types">
+            <p class="facet-label" id="type-filter-label">Provider type</p>
+            <div class="facet-chips" role="group" aria-labelledby="type-filter-label" id="type-filter"><button type="button" class="facet-chip" aria-pressed="false" data-type="Federal agency">Federal agency<sup>21</sup></button><button type="button" class="facet-chip" aria-pressed="false" data-type="Foundation">Foundation<sup>4</sup></button><button type="button" class="facet-chip" aria-pressed="false" data-type="Corporate">Corporate<sup>3</sup></button><button type="button" class="facet-chip" aria-pressed="false" data-type="State agency">State agency<sup>2</sup></button><button type="button" class="facet-chip" aria-pressed="false" data-type="Bank / financier">Bank / financier<sup>1</sup></button><button type="button" class="facet-chip" aria-pressed="false" data-type="International">International<sup>1</sup></button></div>
+          </div>
           <div class="facet-group">
             <label class="facet-label" for="status">Status</label>
             <select id="status">
@@ -94,6 +97,7 @@
               <option value="az">A – Z</option>
             </select>
           </div>
+          <button id="clear-filters-top" class="clear-filters" type="button" hidden>Clear filters</button>
         </div>
       </div>
 

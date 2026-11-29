@@ -222,6 +222,35 @@ body {
 
 .facet-group { display: grid; gap: 0.3rem; }
 
+.facet-group--types { gap: 0.35rem; min-width: 0; }
+
+/* Chip row: chips flow and wrap like words on a line, never stack in a
+   column. On phones the row becomes a horizontal swipe strip so the
+   register starts above the fold. */
+.facet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.clear-filters {
+  appearance: none;
+  align-self: end;
+  padding: 0.45rem 0.9rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--stamp-deep);
+  background: transparent;
+  border: 1px solid var(--stamp);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+.clear-filters:hover { background: var(--stamp); color: var(--paper); }
+.clear-filters:active { transform: translateY(1px); }
+
 .facet-label,
 select + * { font-size: 0.7rem; }
 
@@ -553,6 +582,29 @@ select:focus {
   .masthead-bar { flex-wrap: wrap; gap: 0.2rem 1rem; }
   .masthead-bar p:nth-child(2) { display: none; }
 
+  /* Filters: chip strip on its own full-width row, Status + Sort share the
+     row below at 50/50, clear button underneath — three compact rows
+     instead of a ~600px chip column, so results start above the fold. */
+  .facets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 0.55rem 0.8rem;
+  }
+  .facet-group--types { grid-column: 1 / -1; }
+  .facet-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-right: calc(-1 * clamp(1rem, 4vw, 3rem));
+    padding-right: clamp(1rem, 4vw, 3rem);
+    padding-bottom: 0.2rem;
+  }
+  .facet-chips::-webkit-scrollbar { display: none; }
+  .facets select { width: 100%; }
+  .clear-filters { grid-column: 1 / -1; justify-self: start; }
+
   .entry-head {
     grid-template-columns: 1fr auto;
     grid-template-areas:
@@ -576,4 +628,8 @@ select:focus {
 
   .entry-amount { justify-self: start; }
   .entry-when { justify-self: end; }
+}
+
+@media (max-width: 400px) {
+  .facets { grid-template-columns: 1fr; }
 }

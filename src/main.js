@@ -15,6 +15,7 @@ const els = {
   empty: document.getElementById('empty'),
   emptyReason: document.getElementById('empty-reason'),
   clearFilters: document.getElementById('clear-filters'),
+  clearTop: document.getElementById('clear-filters-top'),
 };
 
 const state = {
@@ -166,6 +167,11 @@ function render() {
     ` · ${st('closing-soon')} closing within 30 days` +
     ` · ${st('rolling')} rolling · ${st('varies')} varies by intake`;
 
+  const active = Boolean(state.query.trim()) || state.types.size > 0 || state.status !== 'all';
+  els.clearTop.hidden = !active;
+  const n = state.types.size + (state.query.trim() ? 1 : 0) + (state.status !== 'all' ? 1 : 0);
+  els.clearTop.textContent = n > 1 ? `Clear ${n} filters` : 'Clear filters';
+
   const noMatch = state.grants.length > 0 && grants.length === 0;
   els.empty.hidden = !noMatch;
   els.clearFilters.hidden = !noMatch;
@@ -186,7 +192,7 @@ function wireControls() {
   els.search.addEventListener('input', () => { ensureData(); state.query = els.search.value; render(); });
   els.status.addEventListener('change', () => { ensureData(); state.status = els.status.value; render(); });
   els.sort.addEventListener('change', () => { ensureData(); state.sort = els.sort.value; render(); });
-  els.clearFilters.addEventListener('click', () => {
+  const clearAll = () => {
     state.query = '';
     state.types.clear();
     state.status = 'all';
@@ -195,7 +201,9 @@ function wireControls() {
     els.typeFilter.querySelectorAll('.facet-chip')
       .forEach((c) => c.setAttribute('aria-pressed', 'false'));
     render();
-  });
+  };
+  els.clearFilters.addEventListener('click', clearAll);
+  els.clearTop.addEventListener('click', clearAll);
 }
 
 wireControls();
