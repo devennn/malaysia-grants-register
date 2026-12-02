@@ -8,9 +8,6 @@
     "build": "node scripts/prebuild.mjs && vite build && node scripts/seo.mjs && node scripts/inline-css.mjs",
     "preview": "vite preview"
   },
-  "dependencies": {
-    "@fontsource-variable/overpass": "^5.0.0"
-  },
   "devDependencies": {
     "vite": "^5.4.0"
   }

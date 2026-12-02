@@ -31,7 +31,7 @@ const state = {
    re-rendered as HTML on every filter change, so per-node listeners
    would be lost anyway. */
 els.list.addEventListener('click', (e) => {
-  const head = e.target.closest('.entry-head');
+  const head = e.target.closest('.entry-expand');
   if (!head || !els.list.contains(head)) return;
   const id = (head.getAttribute('aria-controls') || '').replace(/^detail-/, '');
   const open = head.getAttribute('aria-expanded') !== 'true';

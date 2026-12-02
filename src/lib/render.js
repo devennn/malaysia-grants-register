@@ -45,8 +45,10 @@ function amountDetail(g) {
   return `<strong>${esc(headline)}</strong><span class="amount-note">${esc(extra)}</span>`;
 }
 
-/** One register row as HTML. The detail pane is rendered inline when
- *  `withDetail` is true (client re-renders), or left empty with
+/** One register row as HTML. The row header is a div carrying two actions:
+ *  the expand button (title block) and a quiet Apply link, so the primary
+ *  action is reachable without expanding. The detail pane is rendered inline
+ *  when `withDetail` is true (client re-renders), or left empty with
  *  data-detail="lazy" when false (build-time prerender — keeps first-paint
  *  HTML small; the pane is filled from the embedded dataset on first
  *  expand). All data is escaped. */
@@ -57,16 +59,20 @@ export function entryHtml(g, i, expanded, withDetail = true) {
   const detail = withDetail || open ? detailHtml(g) : '';
   return `
   <li class="entry">
-    <button type="button" class="entry-head entry-chevron" aria-expanded="${open}"
-      aria-controls="detail-${esc(g.id)}">
+    <div class="entry-head">
       <span class="entry-no">${String(i + 1).padStart(2, '0')}</span>
-      <span class="entry-title">
-        <h2 class="entry-name">${esc(g.name)}</h2>
-        <span class="entry-provider">${esc(g.provider)}</span>
-      </span>
+      <button type="button" class="entry-expand" aria-expanded="${open}"
+        aria-controls="detail-${esc(g.id)}">
+        <span class="entry-title">
+          <h2 class="entry-name">${esc(g.name)}</h2>
+          <span class="entry-provider">${esc(g.provider)}</span>
+        </span>
+      </button>
+      <a class="entry-apply" href="${esc(g.applyUrl)}" target="_blank" rel="noopener noreferrer"
+        aria-label="Apply for ${esc(g.name)} on the provider site">Apply<span aria-hidden="true"> ↗</span></a>
       <span class="entry-amount">${esc(amountHeadline(g))}</span>
       <span class="entry-when${whenCls}">${esc(whenLabel(g))}</span>
-    </button>
+    </div>
     <div class="entry-detail" id="detail-${esc(g.id)}" data-detail="${withDetail ? 'inline' : 'lazy'}" ${open ? '' : 'hidden'}>
       ${detail}
     </div>
@@ -86,5 +92,6 @@ export function detailHtml(g) {
         <dt>Amount</dt><dd>${amountDetail(g)}</dd>
       </dl>
       ${g.notes ? `<p class="entry-note">${esc(g.notes)}</p>` : ''}
-      <a class="apply-link" href="${esc(g.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply on provider site</a>`;
+      <a class="apply-link" href="${esc(g.applyUrl)}" target="_blank" rel="noopener noreferrer"
+        aria-label="Apply for ${esc(g.name)} on the provider site">Apply</a>`;
 }

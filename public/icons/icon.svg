@@ -1,9 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#13294b"/>
-<text x="256" y="268" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="340" font-weight="800" fill="#ffffff">G</text>
-<g>
-<rect x="51" y="436" width="410" height="16" fill="#c8102e"/>
-<rect x="51" y="452" width="410" height="16" fill="#ffffff"/>
-<rect x="51" y="468" width="410" height="16" fill="#c8102e"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="8" fill="#211F1C"/>
+  <text x="32" y="33" text-anchor="middle" dominant-baseline="central"
+    font-family="IBM Plex Sans, Arial, sans-serif" font-weight="650" font-size="40" fill="#0A6B4D">G</text>
 </svg>

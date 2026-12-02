@@ -1,42 +1,45 @@
 /* ---------------------------------------------------------------------------
-   Geran — the Malaysian business funding register.
+   Geran — the Malaysian business funding ledger.
 
-   Design language: the national noticeboard. Malaysian public-signage
-   vernacular — a canton-navy masthead, one Jalur Gemilang stripe field as
-   the single bold element (14 stripes: 13 states + the federal territories,
-   the same federal/state structure the register tracks), money-first ledger
-   rows set in Overpass, a typeface descended from the same road-signage
-   lineage Malaysia's signs use. Flag gold appears only on the apply action;
-   flag red only marks deadlines closing soon.
+   Design language: a quiet institutional ledger on warm paper. Hierarchy
+   comes from type scale, weight and alignment — not decoration. One accent
+   (ledger green) is spent where the money is: the Apply action, active
+   filters and focus. Red appears only as deadline semantics. Amounts and
+   deadlines are the first-read facts in every row.
+
+   Shape rule: buttons and inputs 6px, chips pill, everything else square.
+   One grey family (warm). No gradients. Motion: 120ms ease-out on hover
+   and expand only.
 --------------------------------------------------------------------------- */
 
 @font-face {
-  font-family: "Overpass Variable";
+  font-family: "IBM Plex Sans Variable";
   font-style: normal;
   font-display: block;
-  font-weight: 100 900;
-  src: url("./fonts/overpass-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 700;
+  src: url("./fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
-  --paper: #f7f8fa;
+  --paper: #faf9f6;
   --raise: #ffffff;
-  --wash: #eef1f6;
-  --ink: #1a2333;
-  --ink-soft: #5a6478;
-  --navy: #13294b;
-  --navy-deep: #0d1d38;
-  --navy-pale: #b9c4dc;
-  --gold: #f0b429;
-  --gold-deep: #c98f10;
-  --red: #c8102e;
-  --red-deep: #9d0c24;
-  --rule: #d9dee8;
-  --rule-strong: #1a2333;
-  --font: "Overpass Variable", "Helvetica Neue", Arial, sans-serif;
+  --wash: #f1efe9;
+  --ink: #211f1c;
+  --ink-soft: #6b675e;
+  --ink-faint: #8f8a7e;
+  --green: #0a6b4d;
+  --green-deep: #08543c;
+  --green-pale: #cfe3d9;
+  --red: #b3261e;
+  --red-deep: #8c1d17;
+  --rule: #e4e0d8;
+  --rule-strong: #211f1c;
+  --radius-control: 6px;
+  --radius-pill: 999px;
+  --font: "IBM Plex Sans Variable", "Helvetica Neue", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -56,7 +59,6 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  font-optical-sizing: auto;
 }
 
 .skip-link {
@@ -64,60 +66,49 @@ body {
   left: -999px;
   top: 0.5rem;
   padding: 0.4rem 0.8rem;
-  background: var(--navy);
+  background: var(--ink);
   color: #fff;
   font-size: 0.8rem;
   font-weight: 600;
   z-index: 20;
-  border-radius: 0 0 4px 0;
+  border-radius: 0 0 var(--radius-control) 0;
 }
 .skip-link:focus-visible { left: 0; z-index: 20; }
 
 :is(a, button, input, select):focus-visible {
-  outline: 2px solid var(--navy);
+  outline: 2px solid var(--green);
   outline-offset: 2px;
 }
 
-::selection { background: var(--navy); color: #fff; }
+::selection { background: var(--green); color: #fff; }
 
-/* ------------------------------------------------------- masthead + jalur */
-
-.masthead { background: var(--navy); color: #fff; }
+/* ---------------------------------------------------------------- masthead */
 
 .masthead-inner {
   max-width: 72rem;
   margin: 0 auto;
-  padding: 2.4rem clamp(1rem, 4vw, 3rem) 2rem;
+  padding: 2.2rem clamp(1rem, 4vw, 3rem) 1.6rem;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.4rem 2.5rem;
+  border-bottom: 1px solid var(--rule);
 }
 
 .masthead-name {
   margin: 0;
-  font-weight: 800;
-  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 3rem);
   line-height: 1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
 }
 
 .masthead-sub {
   margin: 0;
-  max-width: 46rem;
-  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  max-width: 44rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
   line-height: 1.5;
-  color: var(--navy-pale);
-}
-
-/* The one bold element: 14 horizontal stripes, red over white. */
-.jalur {
-  height: 28px;
-  background: repeating-linear-gradient(
-    180deg,
-    var(--red) 0 2px,
-    #ffffff 2px 4px
-  );
+  color: var(--ink-soft);
 }
 
 /* ---------------------------------------------------------------- register */
@@ -133,7 +124,7 @@ body {
 .toolbar {
   display: grid;
   gap: 0.9rem;
-  padding: 1.4rem 0 1rem;
+  padding: 1.3rem 0 1rem;
 }
 
 .search-wrap { position: relative; max-width: 34rem; }
@@ -149,21 +140,21 @@ body {
 
 .search {
   width: 100%;
-  padding: 0.65rem 0.9rem 0.65rem 2.4rem;
+  padding: 0.6rem 0.9rem 0.6rem 2.4rem;
   font: inherit;
   font-size: 0.95rem;
   color: var(--ink);
   background: var(--raise);
   border: 1px solid var(--rule);
-  border-radius: 4px;
-  transition: border-color 120ms ease, box-shadow 120ms ease;
+  border-radius: var(--radius-control);
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
 }
-.search::placeholder { color: var(--ink-soft); }
+.search::placeholder { color: var(--ink-faint); }
 .search:hover { border-color: var(--ink-soft); }
 .search:focus {
   outline: none;
-  border-color: var(--navy);
-  box-shadow: 0 0 0 3px rgba(19, 41, 75, 0.12);
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(10, 107, 77, 0.14);
 }
 
 .facets {
@@ -192,19 +183,18 @@ body {
   grid-column: 1 / -1;
   grid-row: 2;
   justify-self: start;
-  padding: 0.45rem 0.9rem;
+  padding: 0.4rem 0.9rem;
   font: inherit;
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--red-deep);
   background: transparent;
   border: 1px solid var(--red);
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   cursor: pointer;
-  transition: background 120ms ease, color 120ms ease;
+  transition: background 120ms ease-out, color 120ms ease-out;
 }
 .clear-filters:hover { background: var(--red); color: #fff; }
-.clear-filters:active { transform: translateY(1px); }
 
 .facet-label { font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); }
 
@@ -213,26 +203,36 @@ body {
   display: inline-flex;
   align-items: baseline;
   gap: 0.35rem;
-  padding: 0.32rem 0.75rem;
+  white-space: nowrap;
+  padding: 0.3rem 0.8rem;
   font: inherit;
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--ink);
   background: var(--raise);
   border: 1px solid var(--rule);
-  border-radius: 3px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: background 120ms ease, border-color 120ms ease, color 120ms ease, transform 80ms ease;
+  transition: background 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
 }
-.facet-chip sup { font-size: 0.62rem; color: var(--ink-soft); }
-.facet-chip:hover { border-color: var(--navy); }
-.facet-chip:active { transform: translateY(1px); }
+.facet-chip sup {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--wash);
+  border-radius: var(--radius-pill);
+  padding: 0 0.35em;
+}
+.facet-chip:hover { border-color: var(--green); color: var(--green-deep); }
 .facet-chip[aria-pressed="true"] {
-  background: var(--navy);
-  border-color: var(--navy);
+  background: var(--green);
+  border-color: var(--green);
   color: #fff;
 }
-.facet-chip[aria-pressed="true"] sup { color: var(--navy-pale); }
+.facet-chip[aria-pressed="true"] sup {
+  color: var(--green-pale);
+  background: var(--green-deep);
+}
 
 select {
   appearance: none;
@@ -242,27 +242,26 @@ select {
   font-weight: 600;
   color: var(--ink);
   background-color: var(--raise);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23132949' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23211f1c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.7rem center;
   border: 1px solid var(--rule);
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   cursor: pointer;
-  transition: border-color 120ms ease, box-shadow 120ms ease;
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
 }
-select:hover { border-color: var(--navy); }
+select:hover { border-color: var(--green); }
 select:focus {
   outline: none;
-  border-color: var(--navy);
-  box-shadow: 0 0 0 3px rgba(19, 41, 75, 0.12);
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(10, 107, 77, 0.14);
 }
 
 /* count line */
 
 .count {
   margin: 0.2rem 0 1rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--rule);
+  padding-top: 0.9rem;
   font-size: 0.78rem;
   color: var(--ink-soft);
 }
@@ -273,7 +272,7 @@ select:focus {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 2px solid var(--navy);
+  border-top: 2px solid var(--rule-strong);
 }
 
 .entry {
@@ -283,49 +282,72 @@ select:focus {
   contain-intrinsic-size: auto 96px;
 }
 
+/* Row header: a div carrying the expand button and the Apply link, so the
+   primary action is visible without expanding. */
 .entry-head {
-  appearance: none;
   display: grid;
-  grid-template-columns: 2.6rem 1fr auto auto;
+  grid-template-columns: 2.6rem 1fr auto auto auto;
   grid-template-areas:
-    "no title amount chev"
-    "no title when chev";
+    "no title apply amount when"
+    "no title apply amount chev";
   align-items: center;
   column-gap: 1.1rem;
   width: 100%;
-  padding: 1rem 0.4rem;
+  padding: 1.05rem 0.4rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  transition: background 120ms ease-out;
+}
+.entry-head:hover { background: var(--wash); }
+
+.entry-expand {
+  appearance: none;
+  grid-area: title;
+  display: block;
+  padding: 0;
+  margin: 0;
   font: inherit;
   text-align: left;
   color: inherit;
   background: transparent;
   border: 0;
   cursor: pointer;
-  transition: background 120ms ease;
+  min-width: 0;
 }
-.entry-head:hover { background: var(--wash); }
-.entry-head:active { background: var(--wash); }
 
-.entry-chevron::after {
+.entry-head::after {
   content: "▾";
   grid-area: chev;
   justify-self: end;
-  align-self: start;
-  padding-top: 0.3rem;
-  font-size: 0.8rem;
-  color: var(--ink-soft);
-  opacity: 0.45;
-  transition: opacity 120ms ease, rotate 160ms ease;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  transition: rotate 160ms ease-out, color 120ms ease-out;
 }
-.entry-head[aria-expanded="true"].entry-chevron::after { rotate: 180deg; opacity: 1; }
+.entry-head:hover::after { color: var(--ink-soft); }
+.entry-head:has(.entry-expand[aria-expanded="true"])::after { rotate: 180deg; color: var(--green); }
+
+.entry-apply {
+  grid-area: apply;
+  justify-self: end;
+  align-self: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--green-deep);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 120ms ease-out;
+}
+.entry-apply:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 
 .entry-no {
   grid-area: no;
   align-self: start;
-  padding-top: 0.3rem;
+  padding-top: 0.35rem;
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--ink-soft);
+  color: var(--ink-faint);
 }
 
 .entry-title {
@@ -335,23 +357,24 @@ select:focus {
   min-width: 0;
 }
 
+.entry-expand:hover .entry-name { color: var(--green-deep); }
+
 .entry-name {
   margin: 0;
-  font-weight: 700;
-  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  transition: color 120ms ease;
+  font-weight: 600;
+  font-size: clamp(1.02rem, 2.2vw, 1.22rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  transition: color 120ms ease-out;
 }
-.entry-head:hover .entry-name { color: var(--navy); }
 
 .entry-provider { font-size: 0.8rem; color: var(--ink-soft); }
 
 .entry-amount {
   grid-area: amount;
   justify-self: end;
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: 0.95rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--ink);
@@ -360,32 +383,13 @@ select:focus {
 .entry-when {
   grid-area: when;
   justify-self: end;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   color: var(--ink-soft);
 }
-/* Status dots: solid navy = rolling intake, hollow = varies, red = closing
-   soon. The word stays for assistive tech; the dot carries the glance read. */
-.entry-when::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--navy);
-  flex: none;
-}
-.entry-when.closing-soon { color: var(--red-deep); }
-.entry-when.closing-soon::before { background: var(--red); }
-.entry-when.varies::before {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--ink-soft);
-}
-.entry-when.closed { color: var(--ink-soft); text-decoration: line-through; }
-.entry-when.closed::before { background: var(--rule); }
+.entry-when.closing-soon { color: var(--red); font-weight: 600; }
+.entry-when.closed { color: var(--ink-faint); text-decoration: line-through; }
 
 /* expanded detail */
 
@@ -394,8 +398,7 @@ select:focus {
   border-top: 1px solid var(--rule);
   margin-top: -1px;
   background: var(--wash);
-  box-shadow: inset 3px 0 0 var(--navy);
-  animation: settle 180ms ease;
+  animation: settle 160ms ease-out;
 }
 
 @keyframes settle {
@@ -413,7 +416,7 @@ select:focus {
 
 .entry-detail dt {
   font-size: 0.78rem;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--ink-soft);
   padding-top: 0.2em;
   white-space: nowrap;
@@ -434,12 +437,12 @@ select:focus {
 
 .entry-detail .funding-type {
   display: inline-block;
-  padding: 0.05rem 0.55rem;
-  border: 1px solid var(--navy);
-  border-radius: 3px;
+  padding: 0.05rem 0.6rem;
+  border: 1px solid var(--green);
+  border-radius: var(--radius-pill);
   font-size: 0.75rem;
-  font-weight: 650;
-  color: var(--navy);
+  font-weight: 600;
+  color: var(--green-deep);
 }
 
 .entry-note {
@@ -456,17 +459,16 @@ select:focus {
   display: inline-flex;
   align-items: center;
   margin-top: 1.1rem;
-  padding: 0.55rem 1.1rem;
+  padding: 0.55rem 1.2rem;
   font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--navy-deep);
-  background: var(--gold);
-  border-radius: 3px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--green);
+  border-radius: var(--radius-control);
   text-decoration: none;
-  transition: background 120ms ease, color 120ms ease, transform 80ms ease;
+  transition: background 120ms ease-out;
 }
-.apply-link:hover { background: var(--navy); color: #fff; }
-.apply-link:active { transform: translateY(1px); }
+.apply-link:hover { background: var(--green-deep); }
 
 /* empty state */
 
@@ -477,8 +479,8 @@ select:focus {
 }
 .empty-stamp {
   margin: 0 0 0.4rem;
-  font-weight: 750;
-  font-size: 1.5rem;
+  font-weight: 600;
+  font-size: 1.4rem;
   letter-spacing: -0.01em;
 }
 .empty p:last-of-type { max-width: 34rem; margin: 0 auto; color: var(--ink-soft); }
@@ -489,33 +491,29 @@ select:focus {
   padding: 0.5rem 1.1rem;
   font: inherit;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #fff;
-  background: var(--navy);
+  background: var(--green);
   border: 0;
-  border-radius: 3px;
+  border-radius: var(--radius-control);
   cursor: pointer;
-  transition: background 120ms ease;
+  transition: background 120ms ease-out;
 }
-.empty button:hover { background: var(--navy-deep); }
+.empty button:hover { background: var(--green-deep); }
 
 /* ----------------------------------------------------------------- colophon */
-
-.colophon {
-  background: var(--navy);
-  color: #fff;
-}
 
 .colophon-inner {
   max-width: 72rem;
   margin: 0 auto;
-  padding: 1.3rem clamp(1rem, 4vw, 3rem) 2.2rem;
+  padding: 1.3rem clamp(1rem, 4vw, 3rem) 2.4rem;
+  border-top: 1px solid var(--rule);
 }
 
 .colophon-inner .colophon-copy {
   margin: 0;
   font-size: 0.82rem;
-  color: var(--navy-pale);
+  color: var(--ink-soft);
 }
 
 /* --------------------------------------------------------------- responsive */
@@ -524,13 +522,13 @@ select:focus {
   .masthead-inner {
     flex-direction: column;
     gap: 0.5rem;
-    padding-top: 1.8rem;
-    padding-bottom: 1.6rem;
+    padding-top: 1.7rem;
+    padding-bottom: 1.4rem;
   }
 
   /* Filters: chip strip on its own full-width row, Status + Sort share the
-     row below at 50/50, clear button underneath — three compact rows
-     instead of a ~600px chip column, so results start above the fold. */
+     row below at 50/50, clear button underneath — results start above the
+     fold. */
   .facets {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -556,15 +554,16 @@ select:focus {
   .entry-head {
     grid-template-columns: 1fr auto;
     grid-template-areas:
-      "no    no"
-      "title title"
+      "no     no"
+      "title  title"
       "amount when"
-      "chev  chev";
+      "apply  apply";
     row-gap: 0.35rem;
     padding: 0.9rem 0.2rem;
   }
   .entry-no { padding-top: 0; }
-  .entry-chevron::after { display: none; }
+  .entry-head::after { display: none; }
+  .entry-apply { justify-self: start; }
 
   .entry-detail {
     padding-left: 0.2rem;
@@ -574,7 +573,7 @@ select:focus {
   .entry-detail dd { margin-bottom: 0.55rem; }
   .entry-detail dt { padding-top: 0; }
 
-  .entry-amount { justify-self: start; }
+  .entry-amount { justify-self: start; white-space: normal; }
   .entry-when { justify-self: end; }
 }
 
