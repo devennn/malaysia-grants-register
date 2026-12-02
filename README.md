@@ -2,23 +2,52 @@
 
 *Geran* — Malay for "grant" — is an editorial register of Malaysian business grants and funding. Vite + vanilla JS — no framework, no runtime dependencies. Reads one CSV and renders it.
 
+## Launch-day domain swap (ONE line)
 
+Everything that needs an absolute URL is generated from a single constant:
 
-## Lighthouse (Chrome for Testing 158, Lighthouse 12)
+```js
+// src/lib/site-config.js
+export const SITE_URL = 'https://malaysia-grants-register-production.up.railway.app';
+```
 
-Final build: **Accessibility 100 · Best Practices 100 · SEO 100** everywhere.
+On launch day, change that ONE line (`export const SITE_URL = 'https://your-domain.my';`), rebuild and redeploy. It drives:
 
-Performance is reported as a distribution because the audit runs in a container
-capped at **0.5 CPU** (cgroup `cpu.max` = `50000 100000`, read-only), where even
-an empty blank page scores 92–100 under Lighthouse's default mobile throttling:
+- `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image` in the built HTML,
+- `sitemap.xml` (all `<loc>` URLs) and the `Sitemap:` line in `robots.txt`,
+- the JSON-LD blocks (WebSite, Organization, Dataset, FAQPage) — including the `SearchAction` target and the Dataset `license`/distribution links,
+- the About section's `grants.csv` download link.
 
-- Throttled (11 runs, identical build): best **99**, typical 85–94 — machine-load
-  dependent, TBT 110–860 ms.
+`public/manifest.webmanifest` uses relative `start_url`/`scope` (`"./"`) on purpose — it is domain-agnostic and needs no change.
+
+## SEO / AEO — what the build produces
+
+`scripts/seo.mjs` runs as part of `npm run build` (after `vite build`):
+
+- stamps absolute URLs from `SITE_URL` into `dist/index.html` (canonical, og:, twitter:),
+- injects one JSON-LD `@graph`: WebSite (+ SearchAction — `?q=` is a real, supported entry point: it prefills the search box), the publisher Organization, the register as a **Dataset** (keywords, `spatialCoverage: MY`, `dateModified` = data verification date, CSV distribution at `/grants.csv`, licence CC BY 4.0), and an FAQPage mirroring the About section's visible Q&A,
+- writes `dist/sitemap.xml` and the `Sitemap:` line in `dist/robots.txt`,
+- ships `src/data/grants.csv` as a public download at `dist/grants.csv`,
+- bumps the About section's "page last built" `<time id="site-updated">`.
+
+The About/data-methodology section (bottom of the page) states where the data comes from, how current it is (data-verified date + build date), how financing/subsidy entries are labelled, the CSV download and the human-readable licence note.
+
+A self-contained custom 404 ships at `dist/404.html` (no external assets, so it renders correctly at any path).
+
+## External links (checked 2026-12-02)
+
+All 34 unique `apply_url`/`source_url` endpoints were re-checked (`runs/check_links.py`): 33 respond 200 in an automated check (the kpkm portal serves 200 in a browser; its TLS chain fails a strict Python check). `www.smecorp.gov.my` (apply + source for the TUBE and SME Corp entries) is behind a Cloudflare "Just a moment…" human check and returns 403 to automated clients — the URL itself is the official one and loads for human visitors once the challenge is passed.
+
+## Lighthouse (Chrome for Testing 158, Lighthouse 13.6.0)
+
+Launch build (2 December 2026, includes About section, JSON-LD and 404 page):
+
+- Throttled (7 runs, identical build): best **95**, typical 79–95 — machine-load
+  dependent, TBT varies with the 0.5-CPU container.
 - Unthrottled (full machine speed): **100 / 100 / 100 / 100**, TBT 0 ms.
-- Blank-page baseline in the same harness: 92 / 94 / 100.
 
-Raw JSON evidence in `lighthouse/` (`SCORES.json`, best throttled run,
-unthrottled run, blank-page baselines).
+Raw JSON evidence in `lighthouse/new/` (`SCORES.json`, `best-throttled-run-95.json`,
+`run-unthrottled.json`); the previous pre-launch runs are kept in `lighthouse/`.
 
 ## Performance architecture
 

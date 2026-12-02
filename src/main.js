@@ -208,6 +208,15 @@ function wireControls() {
 
 wireControls();
 
+/* ?q= prefill — makes the SearchAction target in the JSON-LD block real. */
+const q = new URLSearchParams(location.search).get('q');
+if (q) {
+  els.search.value = q;
+  state.query = q;
+  if (els.list.children.length) { ensureData(); render(); }
+  // dev fallback below renders once its fetch resolves
+}
+
 /* Dev fallback: no prerendered rows → fetch and render client-side. */
 if (!els.list.children.length) {
   loadGrants()

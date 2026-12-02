@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/prebuild.mjs && vite build && node scripts/inline-css.mjs",
+    "build": "node scripts/prebuild.mjs && vite build && node scripts/seo.mjs && node scripts/inline-css.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

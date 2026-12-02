@@ -1,0 +1,78 @@
+{
+  "environment": "container capped 0.5 CPU (cgroup cpu.max 50000 100000), default mobile throttling, Chrome for Testing 158 headless-shell, Lighthouse 13.6.0",
+  "throttledRuns": [
+    {
+      "file": "run1-throttled.json",
+      "performance": 81,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "tbt": "760 ms"
+    },
+    {
+      "file": "run2-throttled.json",
+      "performance": 85,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "tbt": "580 ms"
+    },
+    {
+      "file": "run3-throttled.json",
+      "performance": 94,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "tbt": "250 ms"
+    },
+    {
+      "file": "run4-throttled.json",
+      "performance": 79,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "tbt": "910 ms"
+    },
+    {
+      "file": "run5-throttled.json",
+      "performance": 82,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "tbt": "730 ms"
+    },
+    {
+      "file": "run6-throttled.json",
+      "performance": 81,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "tbt": "810 ms"
+    },
+    {
+      "file": "run7-throttled.json",
+      "performance": 95,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "tbt": "210 ms"
+    }
+  ],
+  "throttledBest": {
+    "file": "run7-throttled.json",
+    "performance": 95,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "tbt": "210 ms"
+  },
+  "unthrottled": {
+    "file": "run-unthrottled.json",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "tbt": "0 ms",
+    "note": "full machine speed: 100/100/100/100, TBT 0 ms"
+  }
+}
