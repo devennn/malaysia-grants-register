@@ -34,9 +34,9 @@ html = html.replace(chipsRe, (_m, open, close) => `${open}${chips}${close}`);
 // 3. count line
 const st = (s) => grants.filter((g) => deadlineState(g).status === s).length;
 const count =
-  `Showing ${grants.length} of ${grants.length} entries` +
-  ` · ${st('closing-soon')} closing within 30 days` +
-  ` · ${st('rolling')} rolling · ${st('varies')} varies by intake`;
+  `Showing ${grants.length} of ${grants.length} entries. ` +
+  `${st('closing-soon')} closing within 30 days, ` +
+  `${st('rolling')} rolling, ${st('varies')} varies by intake.`;
 html = html.replace(/(<p id="count" class="count" aria-live="polite">)[^<]*(<\/p>)/, `$1${esc(count)}$2`);
 
 // 4. embedded data (parsed lazily by main.js on first interaction)

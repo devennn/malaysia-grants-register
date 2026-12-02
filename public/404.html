@@ -6,57 +6,49 @@
     <meta name="robots" content="noindex" />
     <title>Not found — Geran</title>
     <meta name="description" content="That page is not on Geran. Return to the Malaysian business grants register." />
-    <meta name="theme-color" content="#f5f0e4" />
+    <meta name="theme-color" content="#13294b" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
     <!-- Self-contained on purpose: relative asset paths cannot be trusted on
          unknown paths, so this page ships no external CSS, fonts or scripts. -->
     <style>
-      :root { --paper: #f5f0e4; --ink: #211d15; --ink-soft: #6d6350; --rule-strong: #211d15; --stamp: #a3392a; --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif; --font-sans: "Public Sans Variable", "Helvetica Neue", Arial, sans-serif; --font-mono: "IBM Plex Mono", "Courier New", monospace; }
+      :root { --paper: #f7f8fa; --ink: #1a2333; --ink-soft: #5a6478; --navy: #13294b; --navy-deep: #0d1d38; --navy-pale: #b9c4dc; --gold: #f0b429; --red: #c8102e; --rule: #d9dee8; }
       * { box-sizing: border-box; }
-      body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+      .masthead { background: var(--navy); color: #fff; }
+      .masthead-inner { max-width: 72rem; margin: 0 auto; padding: 1.6rem clamp(1rem, 4vw, 3rem); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 2rem; }
+      .masthead-name { margin: 0; font-weight: 800; font-size: 1.8rem; line-height: 1; letter-spacing: -0.02em; }
+      .masthead-sub { margin: 0; font-size: 0.85rem; color: var(--navy-pale); }
+      .jalur { height: 28px; background: repeating-linear-gradient(180deg, var(--red) 0 2px, #ffffff 2px 4px); }
       .wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
-      .topline { height: 6px; background: var(--ink); margin-bottom: 2px; }
-      .topline::after { content: ""; display: block; height: 2px; background: var(--ink); margin-top: 4px; }
-      .bar { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0.15rem; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
-      .bar p { margin: 0; }
-      .rule { height: 1px; background: var(--rule-strong); }
-      h1 { font-family: var(--font-display); font-weight: 640; font-size: clamp(2rem, 6vw, 3.4rem); margin: 2.2rem 0 0.4rem; }
-      .stamp { color: var(--stamp); }
-      .lede { max-width: 40rem; font-size: 1rem; margin: 0 0 1.6rem; }
-      .lede code { font-family: var(--font-mono); font-size: 0.85em; background: #ede6d4; padding: 0.05rem 0.3rem; border-radius: 2px; }
-      a.home { display: inline-block; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper); background: var(--stamp); padding: 0.55rem 1.1rem; border: none; text-decoration: none; }
-      a.home:hover { background: #7d2a1e; }
-      a.bare { color: var(--stamp); }
+      h1 { font-weight: 800; font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: -0.02em; margin: 2.6rem 0 0.5rem; }
+      .lede { max-width: 40rem; font-size: 1rem; margin: 0 0 1.6rem; color: var(--ink); }
+      a.home { display: inline-block; font-size: 0.9rem; font-weight: 700; color: var(--navy-deep); background: var(--gold); padding: 0.55rem 1.1rem; border-radius: 3px; text-decoration: none; }
+      a.home:hover { background: var(--navy); color: #fff; }
+      a.bare { color: var(--navy); }
       p.hint { font-size: 0.85rem; color: var(--ink-soft); margin-top: 1.2rem; }
-      footer { margin-top: 3rem; padding: 1.2rem 0 3rem; font-size: 0.8rem; color: var(--ink-soft); border-top: 1px solid var(--rule-strong); }
-      :is(a):focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+      footer { margin-top: 3rem; padding: 1.2rem 0 3rem; font-size: 0.8rem; color: var(--ink-soft); border-top: 1px solid var(--rule); }
+      :is(a):focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
     </style>
   </head>
   <body>
     <a class="skip-link" href="#main" style="position:absolute;left:-999px;" onfocus="this.style.left='0.5rem'" onblur="this.style.left='-999px'">Skip to content</a>
-    <div class="wrap">
-      <div class="topline" aria-hidden="true"></div>
-      <div class="bar" aria-hidden="true">
-        <p>Geran</p>
-        <p>Page not found</p>
-        <p>Error 404</p>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <p class="masthead-name">Geran</p>
+        <p class="masthead-sub">Malaysian business grants & funding</p>
       </div>
-      <div class="rule" aria-hidden="true"></div>
-    </div>
+    </header>
+    <div class="jalur" aria-hidden="true"></div>
     <main id="main" class="wrap">
-      <h1>Nothing recorded <span class="stamp">at this address.</span></h1>
+      <h1>Nothing is recorded at this address.</h1>
       <p class="lede">
-        The page you asked for doesn't exist on Geran — this register lives on one
-        page, and every other address is a dead end. The register itself is fine.
+        The register lives on one page, and every other address is a dead end.
+        The register itself is fine.
       </p>
       <a class="home" href="/">Back to the register</a>
-      <p class="hint">
-        Looking for the data? The full register is one file:
-        <a class="bare" href="/grants.csv">grants.csv</a>.
-      </p>
       <footer>
-        Geran — the Malaysian business grants register. Not a government site; every entry links to its official source.
+        © 2026 Geran. All rights reserved.
       </footer>
     </main>
   </body>

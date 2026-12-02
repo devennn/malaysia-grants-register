@@ -16,9 +16,9 @@ export function whenLabel(grant) {
   if (!grant.deadline) return '—';
   const date = new Date(grant.deadline + 'T23:59:59')
     .toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' });
-  if (s.status === 'closed') return `Closed · was ${date}`;
+  if (s.status === 'closed') return `Closed (was ${date})`;
   const days = s.daysLeft === 1 ? '1 day left' : `${s.daysLeft} days left`;
-  return `${date} · ${days}`;
+  return `${date}, ${days}`;
 }
 
 function amountHeadline(g) {
@@ -34,6 +34,17 @@ function amountLine(g) {
   return headline === g.amountNote ? g.amountNote : `${headline} — ${g.amountNote}`;
 }
 
+/** Detail-pane amount: the headline in bold, plus the note only when it adds
+ *  information — strips a leading echo of the headline from the note. */
+function amountDetail(g) {
+  const headline = amountHeadline(g);
+  const note = (g.amountNote || '').trim();
+  if (!note || note === headline) return `<strong>${esc(headline)}</strong>`;
+  const stripped = note.replace(/^up to\s*RM[\d,.]+\s*/i, '').trim();
+  const extra = stripped && stripped !== note ? stripped : note;
+  return `<strong>${esc(headline)}</strong><span class="amount-note">${esc(extra)}</span>`;
+}
+
 /** One register row as HTML. The detail pane is rendered inline when
  *  `withDetail` is true (client re-renders), or left empty with
  *  data-detail="lazy" when false (build-time prerender — keeps first-paint
@@ -41,7 +52,7 @@ function amountLine(g) {
  *  expand). All data is escaped. */
 export function entryHtml(g, i, expanded, withDetail = true) {
   const st = deadlineState(g).status;
-  const whenCls = st === 'closing-soon' ? ' closing-soon' : st === 'closed' ? ' closed' : '';
+  const whenCls = st === 'closing-soon' ? ' closing-soon' : st === 'closed' ? ' closed' : st === 'varies' ? ' varies' : '';
   const open = expanded.has(g.id);
   const detail = withDetail || open ? detailHtml(g) : '';
   return `
@@ -72,7 +83,7 @@ export function detailHtml(g) {
         <dt>Funding type</dt><dd><span class="funding-type">${funding}</span></dd>
         <dt>Provider type</dt><dd>${esc(g.providerType)}</dd>
         ${g.category ? `<dt>Category</dt><dd>${esc(g.category)}</dd>` : ''}
-        <dt>Amount</dt><dd>${esc(amountLine(g))}</dd>
+        <dt>Amount</dt><dd>${amountDetail(g)}</dd>
       </dl>
       ${g.notes ? `<p class="entry-note">${esc(g.notes)}</p>` : ''}
       <a class="apply-link" href="${esc(g.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply on provider site</a>`;

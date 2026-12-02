@@ -9,9 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/fraunces": "^5.0.0",
-    "@fontsource-variable/public-sans": "^5.0.0",
-    "@fontsource/ibm-plex-mono": "^5.0.0"
+    "@fontsource-variable/overpass": "^5.0.0"
   },
   "devDependencies": {
     "vite": "^5.4.0"

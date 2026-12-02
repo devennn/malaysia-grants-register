@@ -163,9 +163,9 @@ function render() {
 
   const st = (s) => state.grants.filter((g) => deadlineState(g).status === s).length;
   els.count.textContent =
-    `Showing ${grants.length} of ${state.grants.length} entries` +
-    ` · ${st('closing-soon')} closing within 30 days` +
-    ` · ${st('rolling')} rolling · ${st('varies')} varies by intake`;
+    `Showing ${grants.length} of ${state.grants.length} entries. ` +
+    `${st('closing-soon')} closing within 30 days, ` +
+    `${st('rolling')} rolling, ${st('varies')} varies by intake.`;
 
   const active = Boolean(state.query.trim()) || state.types.size > 0 || state.status !== 'all';
   els.clearTop.hidden = !active;
