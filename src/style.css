@@ -567,6 +567,24 @@ select:focus {
   font-size: 0.8rem;
   color: var(--ink-soft);
 }
+.colophon-rule--thin {
+  height: 2px;
+  margin-top: 2.2rem;
+}
+.colophon-rule--thin::after {
+  display: none;
+}
+.colophon-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 2rem;
+  margin-top: 0.9rem;
+}
+.colophon-bottom .colophon-copy {
+  margin: 0;
+  max-width: none;
+}
 .colophon strong { color: var(--ink); font-weight: 650; }
 .colophon code {
   font-family: var(--font-mono);
