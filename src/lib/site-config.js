@@ -13,7 +13,5 @@
 export const SITE_URL = 'https://malaysia-grants-register-production.up.railway.app';
 
 export const SITE_NAME = 'Geran';
-/** Human-readable dataset + page copy date, edited with each data refresh. */
+/** Human-readable dataset date, edited with each data refresh. */
 export const DATA_VERIFIED = '2026-11-26';
-/** Human-readable licence URL for the compiled dataset (see About). */
-export const DATA_LICENSE = 'https://creativecommons.org/licenses/by/4.0/';

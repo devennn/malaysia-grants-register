@@ -83,10 +83,12 @@ export function normalise(rawIn) {
   // the column is empty — both mean the programme has no single fixed window.
   const varies = /^varies/i.test(deadlineRaw)
     || (!deadlineRaw && /^intake:\s*varies/i.test(raw.notes || ''));
-  const provenance = [
-    raw.source_url ? `Source: ${raw.source_url}` : '',
-    raw.last_checked ? `Data checked ${raw.last_checked}` : ''
-  ].filter(Boolean).join(' · ');
+  const notes = (raw.notes || '')
+    .replace(/\s*[—–-]\s*Source:.*$/s, '')            // strip provenance suffix
+    .replace(/\s*·\s*Data checked.*$/is, '')          // strip check date
+    .replace(/\s*\(no fixed closing date in the official source[^)]*\)/gi, '')
+    .replace(/\s*\(cohort-based\)\s*\./gi, '.').trim()
+    .replace(/\.\s*\.$/, '.');
   return {
     id: raw.id || (raw.name || 'untitled').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     name: raw.name || 'Untitled grant',
@@ -101,7 +103,7 @@ export function normalise(rawIn) {
     deadlineNote: varies ? (deadlineRaw || 'varies') : '',
     fundingType: raw.funding_type || 'Grant',
     applyUrl: raw.apply_url || raw.apply_url_note || '#',
-    notes: [raw.notes, provenance].filter(Boolean).join(' — ')
+    notes
   };
 }
 

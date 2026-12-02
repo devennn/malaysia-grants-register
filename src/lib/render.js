@@ -65,7 +65,7 @@ export function entryHtml(g, i, expanded, withDetail = true) {
 /** The expanded pane: eligibility, funding type, provider, category, amount,
  *  provenance notes and the apply link. */
 export function detailHtml(g) {
-  const funding = g.fundingType === 'Grant' ? 'Grant' : `${esc(g.fundingType)} — not an outright grant`;
+  const funding = g.fundingType === 'Grant' ? 'Grant' : g.fundingType;
   return `
       <dl>
         <dt>Eligibility</dt><dd>${esc(g.eligibility)}</dd>
@@ -74,6 +74,6 @@ export function detailHtml(g) {
         ${g.category ? `<dt>Category</dt><dd>${esc(g.category)}</dd>` : ''}
         <dt>Amount</dt><dd>${esc(amountLine(g))}</dd>
       </dl>
-      <p class="entry-note">${esc(g.notes)}</p>
+      ${g.notes ? `<p class="entry-note">${esc(g.notes)}</p>` : ''}
       <a class="apply-link" href="${esc(g.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply on provider site</a>`;
 }

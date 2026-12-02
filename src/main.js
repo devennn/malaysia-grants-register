@@ -176,7 +176,7 @@ function render() {
   els.empty.hidden = !noMatch;
   els.clearFilters.hidden = !noMatch;
   if (noMatch) els.emptyReason.textContent =
-    'No entry in the register matches that search, provider type or status. Loosen one of them — or clear everything and read the whole register.';
+    'No grants match that search, provider type or status. Loosen one of them — or clear everything to see all 32 entries.';
 }
 
 function showError(err) {
