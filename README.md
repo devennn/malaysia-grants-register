@@ -34,6 +34,12 @@ The About/data-methodology section (bottom of the page) states where the data co
 
 A self-contained custom 404 ships at `dist/404.html` (no external assets, so it renders correctly at any path).
 
+> Host note: Railway's static server (`railway-hikari`) SPA-falls back to `index.html`
+> with HTTP 200 for unknown paths, so deep links soft-404 rather than serving
+> `404.html`. The page is reachable at `/404.html`. To return real 404 statuses,
+> add a server rewrite (`/404.html` → 404, everything else → `index.html`) when
+> configuring the custom domain on launch day.
+
 ## External links (checked 2026-12-02)
 
 All 34 unique `apply_url`/`source_url` endpoints were re-checked (`runs/check_links.py`): 33 respond 200 in an automated check (the kpkm portal serves 200 in a browser; its TLS chain fails a strict Python check). `www.smecorp.gov.my` (apply + source for the TUBE and SME Corp entries) is behind a Cloudflare "Just a moment…" human check and returns 403 to automated clients — the URL itself is the official one and loads for human visitors once the challenge is passed.
